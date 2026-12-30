@@ -1,84 +1,37 @@
 <!doctype html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-  <meta name="theme-color" content="#08152b">
-  <title>天空島嶼賽車｜Sky Island Grand Prix</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <title>天空島嶼賽車</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <main id="gameApp">
-    <header class="topbar">
-      <div class="brand"><span class="brand-mark">🏁</span><div><b>SKY ISLAND GRAND PRIX</b><small>天空島嶼賽車</small></div></div>
-      <div class="race-stats">
-        <div><small>排名</small><strong id="rank">-- / 10</strong></div>
-        <div><small>圈數</small><strong id="lap">0 / 3</strong></div>
-        <div><small>速度</small><strong><span id="speed">0</span><i> km/h</i></strong></div>
+  <main class="game-shell">
+    <canvas id="game" aria-label="天空島嶼賽車遊戲"></canvas>
+    <div class="topbar">
+      <div class="brand">☁ SKY ISLAND GP</div>
+      <div class="race-info"><span id="lap">第 1 / 3 圈</span><span id="position">第 1 名 / 10</span></div>
+      <div class="speed"><b id="speed">0</b><small>KM/H</small></div>
+    </div>
+    <div class="race-message" id="message">準備好了嗎？出發！</div>
+    <div class="bottom-hud">
+      <div class="mini-map"><div class="map-track"><i id="map-dot"></i></div><small>天空環島賽道</small></div>
+      <div class="controls">
+        <div class="steering-wrap">
+          <div class="control-label">方向</div>
+          <div class="joystick" id="joystick"><div class="stick" id="stick"></div></div>
+        </div>
+        <div class="action-controls">
+          <button class="item-btn" id="item" aria-label="使用道具"><span>★</span><small>道具</small></button>
+          <button class="gas-btn" id="gas" aria-label="油門"><span>▲</span><small>油門</small></button>
+        </div>
       </div>
-      <button class="console-link" id="consoleLink">控制台 ↗</button>
-    </header>
-
-    <section class="game-layout">
-      <section class="game-panel">
-        <div class="canvas-wrap">
-          <canvas id="gameCanvas" width="1200" height="720" aria-label="天空島嶼賽道遊戲畫面"></canvas>
-          <div class="canvas-hud">
-            <span id="raceState">等待起跑</span>
-            <span>🏆 前五名晉級</span>
-          </div>
-          <div class="start-overlay" id="startOverlay">
-            <div class="start-card">
-              <div class="eyebrow">ONE TRACK · THREE LAPS · TOP FIVE</div>
-              <h1>天空島嶼大賽</h1>
-              <p>10 位車手同場競速，完成三圈，搶進前五名！</p>
-              <button class="primary-btn" id="startBtn">開始比賽</button>
-            </div>
-          </div>
-          <div class="finish-overlay hidden" id="finishOverlay">
-            <div class="finish-card">
-              <div class="eyebrow">RACE FINISHED</div>
-              <h2 id="finishTitle">比賽結束！</h2>
-              <p id="finishSubtitle"></p>
-              <div id="podium" class="podium"></div>
-              <button class="primary-btn" id="againBtn">再跑一場</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="mobile-controls">
-          <div class="steer-area">
-            <span class="control-label">方向控制</span>
-            <div class="joystick" id="joystick"><div class="joystick-knob" id="joystickKnob"></div></div>
-          </div>
-          <div class="right-controls">
-            <div class="control-unit">
-              <button class="item-btn" id="itemBtn" aria-label="使用道具">🎁</button>
-              <span class="control-label">道具</span>
-            </div>
-            <div class="control-unit throttle-unit">
-              <button class="throttle-btn" id="throttleBtn" aria-label="油門">⚡</button>
-              <span class="control-label">油門</span>
-            </div>
-          </div>
-        </div>
-        <div class="keyboard-hint">電腦操作：← → 或 A / D 轉向，↑ 或 W 加速，空白鍵使用道具</div>
-      </section>
-
-      <aside class="side-panel">
-        <div class="panel-heading"><div><span class="eyebrow">RACE INFO</span><h3>賽事資訊</h3></div><span class="live-dot">LIVE</span></div>
-        <div class="info-grid">
-          <div><small>參賽車手</small><b>10 位</b></div>
-          <div><small>比賽圈數</small><b>3 圈</b></div>
-          <div><small>晉級名額</small><b class="gold">TOP 5</b></div>
-          <div><small>賽道主題</small><b>天空島嶼</b></div>
-        </div>
-        <div class="panel-heading leaderboard-heading"><div><span class="eyebrow">LIVE RANKING</span><h3>即時排名</h3></div></div>
-        <ol id="leaderboard" class="leaderboard"></ol>
-        <div class="item-status"><span>目前道具</span><strong id="itemStatus">尚未取得</strong></div>
-        <p class="disclaimer">此版本為單機展示原型：1 位玩家 + 9 位電腦車手。跨裝置 10 人連線需另接多人遊戲伺服器。</p>
-      </aside>
-    </section>
+    </div>
+    <div class="help">電腦：← → 或 A / D 轉向，空白鍵加速，E 使用道具</div>
+    <div class="finish" id="finish" hidden>
+      <div class="finish-card"><div class="trophy">🏆</div><h1>比賽結束！</h1><p id="result">你獲得第 1 名</p><p class="qualify" id="qualify">成功晉級前五名！</p><button id="restart">再跑一場</button></div>
+    </div>
   </main>
   <script src="script.js"></script>
 </body>
